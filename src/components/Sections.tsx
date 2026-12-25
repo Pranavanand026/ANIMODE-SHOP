@@ -296,8 +296,8 @@ export function Footer() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo("[data-footer-word]", { yPercent: 40, opacity: 0 }, {
-        yPercent: 0, opacity: 1, duration: 1.2, ease: "power4.out",
+      gsap.fromTo("[data-footer-word]", { yPercent: 40 }, {
+        yPercent: 0, duration: 1.2, ease: "power4.out",
         scrollTrigger: { trigger: ref.current, start: "top 80%", once: true },
       });
     }, ref);
@@ -356,7 +356,7 @@ export function Footer() {
         </div>
 
         <div className="pointer-events-none mt-16 select-none overflow-hidden">
-          <p data-footer-word className="font-display whitespace-nowrap text-center text-[18.5vw] font-black leading-[0.8] tracking-tighter text-ivory/[0.07]">
+          <p data-footer-word aria-hidden className="font-display whitespace-nowrap text-center text-[18.5vw] font-black leading-[0.8] tracking-tighter text-ivory">
             ANIMODE
           </p>
         </div>
