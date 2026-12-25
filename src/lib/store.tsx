@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { CHARACTERS, Garment } from "./data";
+import { CHARACTERS, Garment, GarmentType } from "./data";
 
 export type Phase = "intro" | "circle" | "focus";
 export type FocusMode = "pose" | "shop";
@@ -14,6 +14,7 @@ export interface BagItem {
   price: number;
   size: string;
   qty: number;
+  type: GarmentType;
 }
 
 interface Store {
@@ -104,7 +105,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         next[idx] = { ...next[idx], qty: next[idx].qty + 1 };
         return next;
       }
-      return [...prev, { garmentId: g.id, name: g.name, characterName, accent, price: g.price, size, qty: 1 }];
+      return [...prev, { garmentId: g.id, name: g.name, characterName, accent, price: g.price, size, qty: 1, type: g.type }];
     });
     setBagOpen(true);
   }, []);
@@ -116,7 +117,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       for (const g of c.garments) {
         const idx = next.findIndex((b) => b.garmentId === g.id && b.size === "M");
         if (idx >= 0) next[idx] = { ...next[idx], qty: next[idx].qty + 1 };
-        else next.push({ garmentId: g.id, name: g.name, characterName: c.name, accent: c.accent, price: g.price, size: "M", qty: 1 });
+        else next.push({ garmentId: g.id, name: g.name, characterName: c.name, accent: c.accent, price: g.price, size: "M", qty: 1, type: g.type });
       }
       return next;
     });

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { CHARACTERS } from "@/lib/data";
 import { useStore } from "@/lib/store";
+import GarmentArt from "./GarmentArt";
 
 const MENU_LINKS: [string, string][] = [
   ["Story", "story"],
@@ -200,7 +201,9 @@ function BagDrawer() {
           )}
           {bag.map((b) => (
             <div key={`${b.garmentId}-${b.size}`} className="flex items-center gap-3 border-b border-ink/10 py-4 sm:gap-4">
-              <span className="h-12 w-12 shrink-0 rounded-xl border border-ink/10" style={{ background: `${b.accent}20` }} />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-ink/10" style={{ background: `${b.accent}20`, color: b.accent }}>
+                {b.type ? <GarmentArt type={b.type} className="h-7 w-7" /> : null}
+              </span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-ink">{b.name}</p>
                 <p className="text-[10px] uppercase tracking-widest text-smoke">{b.characterName} · Size {b.size}</p>
@@ -260,8 +263,11 @@ function CheckoutModal() {
             </p>
             <div className="mt-5 rounded-2xl border border-ink/10 bg-white/60 p-4">
               {bag.map((b) => (
-                <div key={`${b.garmentId}-${b.size}`} className="flex justify-between gap-3 py-1 text-sm">
-                  <span className="min-w-0 truncate text-ink/80">{b.name} <span className="text-smoke">×{b.qty} · {b.size}</span></span>
+                <div key={`${b.garmentId}-${b.size}`} className="flex items-center justify-between gap-3 py-1.5 text-sm">
+                  <span className="flex min-w-0 items-center gap-2 text-ink/80">
+                    {b.type ? <span style={{ color: b.accent }} className="shrink-0"><GarmentArt type={b.type} className="h-5 w-5" /></span> : null}
+                    <span className="truncate">{b.name} <span className="text-smoke">×{b.qty} · {b.size}</span></span>
+                  </span>
                   <span className="shrink-0 font-bold text-ink">${b.price * b.qty}</span>
                 </div>
               ))}
